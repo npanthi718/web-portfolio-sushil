@@ -17,6 +17,7 @@ import CallRoundedIcon from '@mui/icons-material/CallRounded';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import HelpOutlineRoundedIcon from '@mui/icons-material/HelpOutlineRounded';
 import LocationOnRoundedIcon from '@mui/icons-material/LocationOnRounded';
 import { aboutData, additionalExperienceData, achievementsData, categorizedSkillsData, coursesData, educationData, experienceData, heroData, projectsData, researchpapersData } from '../../data/portfolioData';
 import { faqData, siteData } from '../../data/seoData';
@@ -603,7 +604,7 @@ function Home() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.4 }}
                 >
-                    <span className={styles.titleWithIcon}><AutoAwesomeRoundedIcon /> FAQ</span>
+                    <span className={styles.titleWithIcon}><HelpOutlineRoundedIcon /> FAQ</span>
                 </motion.h2>
                 <div className={styles.experienceList}>
                     {faqData.map(({ question, answer }) => (

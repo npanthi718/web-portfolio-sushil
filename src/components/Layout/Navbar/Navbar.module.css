@@ -144,7 +144,7 @@
     backdrop-filter: blur(3px);
     opacity: 0;
     pointer-events: none;
-    z-index: 1198;
+    z-index: 1201;
     transition: opacity 0.24s ease;
 }
 
@@ -163,7 +163,7 @@
     border-left: 1px solid var(--glass-border);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    z-index: 1199;
+    z-index: 1202;
     padding: 18px;
     display: flex;
     flex-direction: column;

@@ -91,6 +91,15 @@ const structuredData = () => ({
             founder: { '@id': personId },
             parentOrganization: { '@id': siteData.company.id },
         },
+        ...researchpapersData
+            .filter((paper) => paper.paperLink)
+            .map((paper) => ({
+                '@type': 'ScholarlyArticle',
+                '@id': `${paper.paperLink}#article`,
+                headline: paper.title.trim(),
+                url: paper.paperLink,
+                contributor: { '@id': personId },
+            })),
         {
             '@type': 'FAQPage',
             '@id': url('#faqpage'),

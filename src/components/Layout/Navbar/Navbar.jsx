@@ -15,6 +15,7 @@ import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRou
 import MenuBookRoundedIcon from '@mui/icons-material/MenuBookRounded';
 import ScienceRoundedIcon from '@mui/icons-material/ScienceRounded';
 import AlternateEmailRoundedIcon from '@mui/icons-material/AlternateEmailRounded';
+import HelpOutlineRoundedIcon from '@mui/icons-material/HelpOutlineRounded';
 import { useTheme } from '../../../contexts/ThemeContext';
 
 const resumeCandidates = import.meta.glob('../../../assets/*.{pdf,doc,docx}', {
@@ -33,6 +34,7 @@ const navItems = [
     { href: '#courses', label: 'Courses', icon: MenuBookRoundedIcon },
     { href: '#achievements', label: 'Achievements', icon: WorkspacePremiumRoundedIcon },
     { href: '#Papers', label: 'Research Papers', icon: ScienceRoundedIcon },
+    { href: '#faq', label: 'FAQ', icon: HelpOutlineRoundedIcon },
     { href: '#contact', label: 'Contact', icon: AlternateEmailRoundedIcon },
 ];
 

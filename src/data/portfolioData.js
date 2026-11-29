@@ -302,7 +302,7 @@ export const experienceData = [
         date: '07/2024 - 01/2025',
         location: 'Remote',
         description: [
-            'Gained hands-on experience building full-stack web applications using the MERN stack — developing React.js interfaces, Node.js​/Express.js APIs, and MongoDB databases from the ground up.',
+            'Gained hands-on experience building full-stack web applications using the MERN stack — developing React.js interfaces, Node.js/Express.js APIs, and MongoDB databases from the ground up.',
             'Debugged, tested, and optimized code across frontend and backend layers, developing a strong foundation in scalable application development.',
             'Applied software development best practices including component architecture, RESTful API design, and Git version control in a structured, real-world environment.',
         ],
@@ -367,12 +367,12 @@ export const educationData = [  // Education Data Array
     {
         degree: 'Master of Computer Applications (MCA) - Pursuing',
         institution: 'Department of Computer Science and IT, Magadh University, Bodh Gaya, Bihar',
-        dates: 'July 2026 - 2028 (Batch 2026-28)',
+        dates: 'August 2026 - Present (Batch 2026-28)',
     },
     {
         degree: 'Bachelor of Computer Applications (BCA)',
         institution: 'School of Computer Science and Engineering, Sandip University',
-        dates: 'July 2023 - May 2026',
+        dates: 'July 2023 - June 2026',
         cgpa: '8.6/10',
     },
     {
@@ -500,7 +500,7 @@ export const researchpapersData = [
 
     {
         title: 'Harnessing Machine Learning to Detect and Prevent Credit Card Fraud',
-        organizer: 'IEEE Conferences- ARRIA 2024',
+        organizer: '(ARIIA 2024), IEEE International Conference on Augmented Reality, Intelligent Systems, and Industrial Automation',
         institution: 'Manipal Institute of Technology, Manipal, Karnataka',
         date: 'December, 2024',
         location: 'Online Presentation',
