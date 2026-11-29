@@ -25,12 +25,7 @@ function ProjectCard({ project }) {
     const [showSourceCodePopup, setShowSourceCodePopup] = useState(false);
     const [showLiveDemoPopup, setShowLiveDemoPopup] = useState(false);
 
-    const handleGitHubClick = (event) => {
-        if (project.githubLink === 'popup') {
-            event.preventDefault();
-            setShowSourceCodePopup(true);
-        }
-    };
+    const openSourceCodePopup = () => setShowSourceCodePopup(true);
 
     const handleLiveDemoClick = (event) => {
         if (!project.liveLink) {
@@ -112,17 +107,17 @@ function ProjectCard({ project }) {
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         transition={{ duration: 0.3 }}
-                        onClick={handleGitHubClick} // onClick for popup for specific project
                     >
                         <FaGithub className={styles.buttonIcon} aria-hidden="true" />
                         Source Code
                     </motion.a>
                 ) : (
                     <motion.button
-                        className={styles.linkButton} // Keep button for source code, for "Coming Soon" message
+                        className={styles.linkButton}
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         transition={{ duration: 0.3 }}
+                        onClick={openSourceCodePopup} // No public repository: explain that the code is private
                     >
                         <FaGithub className={styles.buttonIcon} aria-hidden="true" />
                         Source Code
@@ -135,7 +130,7 @@ function ProjectCard({ project }) {
                 {showSourceCodePopup && (
                     <Suspense fallback={null}>
                         <Popup
-                            message="Source code for Face Recognition Attendance System is Coming Soon! Work in progress."
+                            message="The source code for this project is private and cannot be viewed publicly."
                             onClose={closeSourceCodePopup}
                         />
                     </Suspense>

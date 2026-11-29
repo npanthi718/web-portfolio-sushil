@@ -9,6 +9,8 @@ export const siteData = {
         'Official website of Sushil Panthi, Founder and Chief Architect of Himnova Technologies and Himnova Academy, full stack and AI developer in Kathmandu, Nepal.',
     jobTitle: 'Founder, Chairman, Executive Director & Chief Architect',
     email: 'npanthi718@gmail.com',
+    // Himnova Technologies was established on 3 November 2026.
+    himnovaFoundingDate: '2026-11-03',
     sameAs: ['https://www.linkedin.com/in/sushilpanthi/', 'https://github.com/npanthi718'],
     company: {
         // The @id values match the structured data on the Himnova websites, so
@@ -33,7 +35,7 @@ export const faqData = [
     {
         question: 'What are Himnova Technologies and Himnova Academy?',
         answer:
-            'Himnova Technologies is an IT and software development company based at Dillibazar-30, Kathmandu, Nepal (www.himnovatech.com). Himnova Academy is its training wing for AI, automation, digital marketing and tech skills (academy.himnovatech.com).',
+            'Himnova Technologies is an IT and software development company founded by Sushil Panthi on 3 November 2026 and based at Dillibazar-30, Kathmandu, Nepal (www.himnovatech.com). Himnova Academy is its training wing for AI, automation, digital marketing and tech skills (academy.himnovatech.com).',
     },
     {
         question: 'What does Sushil Panthi specialize in?',
@@ -44,6 +46,11 @@ export const faqData = [
         question: 'What is Sushil Panthi’s education?',
         answer:
             'Sushil Panthi holds a Bachelor of Computer Applications (BCA) from Sandip University with a CGPA of 8.6/10 and is pursuing a Master of Computer Applications (MCA, 2026-28) at Magadh University, Bodh Gaya.',
+    },
+    {
+        question: 'What research has Sushil Panthi done?',
+        answer:
+            'Sushil Panthi has presented four research papers at international conferences on machine learning, blockchain and 6G, AR/VR animation and financial fraud detection. One is published on IEEE Xplore, three are in press, and one received a Best Paper Award at ICETDA 2025.',
     },
     {
         question: 'How can I contact Sushil Panthi for a business proposal or collaboration?',
