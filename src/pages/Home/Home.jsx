@@ -16,6 +16,7 @@ import EmailRoundedIcon from '@mui/icons-material/EmailRounded';
 import CallRoundedIcon from '@mui/icons-material/CallRounded';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import LocationOnRoundedIcon from '@mui/icons-material/LocationOnRounded';
 import { aboutData, additionalExperienceData, achievementsData, categorizedSkillsData, coursesData, educationData, experienceData, heroData, projectsData, researchpapersData } from '../../data/portfolioData';
 import { faqData, siteData } from '../../data/seoData';
@@ -66,10 +67,14 @@ const inquiryOptions = [
     'Other',
 ];
 
+const whatsappContact = aboutData.contact.find((item) => item.key === 'whatsapp');
+const sendErrorMessage = 'Sorry, your message could not be sent. Please try again, or message me on WhatsApp.';
+
 function Home() {
     const contactIconMap = {
         email: EmailRoundedIcon,
         phone: CallRoundedIcon,
+        whatsapp: WhatsAppIcon,
         location: LocationOnRoundedIcon,
         linkedin: LinkedInIcon,
         github: GitHubIcon,
@@ -84,7 +89,6 @@ function Home() {
     });
     const [feedback, setFeedback] = useState('');
     const [feedbackType, setFeedbackType] = useState('success');
-    const [debugHint, setDebugHint] = useState('');
     const [isSending, setIsSending] = useState(false);
     const [fieldErrors, setFieldErrors] = useState({
         name: '',
@@ -92,22 +96,6 @@ function Home() {
         inquiryType: '',
         message: '',
     });
-
-    const buildTemplateDebugHint = (confirmationFailed, adminFailed) => {
-        const failedTemplates = [];
-
-        if (confirmationFailed) {
-            failedTemplates.push(`confirmation (${EMAILJS_TEMPLATE_ID})`);
-        }
-
-        if (adminFailed) {
-            failedTemplates.push(`admin (${EMAILJS_ADMIN_TEMPLATE_ID})`);
-        }
-
-        return failedTemplates.length > 0
-            ? `Debug: failed template(s): ${failedTemplates.join(', ')}`
-            : '';
-    };
 
     const handleChange = (e) => {  // Handle form input changes
         const { name, value } = e.target;
@@ -153,21 +141,19 @@ function Home() {
         if (hasErrors) {
             setFieldErrors(errors);
             setFeedbackType('error');
-            setDebugHint('');
             setFeedback('Please fix the highlighted fields and try again.');
             return;
         }
 
         if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_ADMIN_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
             setFeedbackType('error');
-            setDebugHint('');
-            setFeedback('Email service is not configured. Add VITE_EMAILJS_* (or REACT_APP_EMAILJS_*) values in your .env file.');
+            console.error('EmailJS is not configured: set the VITE_EMAILJS_* values.');
+            setFeedback(sendErrorMessage);
             return;
         }
 
         try {
             setIsSending(true);
-            setDebugHint('');
             setFieldErrors({ name: '', email: '', inquiryType: '', message: '' });
             const templateParams = {
                 from_name: formData.name.trim(),
@@ -176,7 +162,7 @@ function Home() {
                 reply_to: formData.email.trim(),
                 inquiry_type: formData.inquiryType,
                 message: formData.message.trim(),
-                submitted_at: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+                submitted_at: new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kathmandu' }),
                 portfolio_url: siteData.url,
                 response_time: '10 hours',
             };
@@ -196,50 +182,31 @@ function Home() {
                 ),
             ]);
 
-            if (confirmationResult.status === 'rejected' || adminResult.status === 'rejected') {
-                const confirmationFailed = confirmationResult.status === 'rejected';
-                const adminFailed = adminResult.status === 'rejected';
+            if (confirmationResult.status === 'rejected') {
+                console.error('EmailJS confirmation email failed:', confirmationResult.reason);
+            }
 
-                console.error('EmailJS partial failure:', {
-                    confirmationError: confirmationFailed ? confirmationResult.reason : null,
-                    adminError: adminFailed ? adminResult.reason : null,
-                });
-
-                setFeedbackType('error');
-                setDebugHint(buildTemplateDebugHint(confirmationFailed, adminFailed));
-                if (confirmationFailed && adminFailed) {
-                    setFeedback('Failed to send both confirmation and admin notification. Please try again.');
-                } else if (confirmationFailed) {
-                    setFeedback('Your message reached admin, but confirmation email failed.');
-                } else {
-                    setFeedback('Confirmation email sent, but admin notification failed.');
-                }
-                return;
+            // Only the admin email decides whether the message arrived.
+            if (adminResult.status === 'rejected') {
+                throw adminResult.reason;
             }
 
             setFeedbackType('success');
-            setDebugHint('');
-            setFeedback("Message sent! You will receive a confirmation email, and admin has been notified.");
+            setFeedback(
+                confirmationResult.status === 'fulfilled'
+                    ? 'Message sent! You will receive a confirmation email soon.'
+                    : 'Message sent! I will get back to you soon.'
+            );
             setFormData({ name: '', email: '', inquiryType: '', message: '' });
         } catch (error) {
             console.error('EmailJS send failed:', error);
-            const status = error?.status ? ` (status ${error.status})` : '';
-            const reason = error?.text || error?.message || 'Unknown error';
-            const isAuthError = error?.status === 401 || error?.status === 403;
-
             setFeedbackType('error');
-            setDebugHint('Debug: request failed before template status resolution. Check EmailJS response in console.');
-            setFeedback(
-                isAuthError
-                    ? 'Failed to send: check EmailJS Public Key and allowed origins in EmailJS dashboard.'
-                    : `Failed to send${status}: ${reason}`
-            );
+            setFeedback(sendErrorMessage);
         } finally {
             setIsSending(false);
             setTimeout(() => {
                 setFeedback('');
-                setDebugHint('');
-            }, 4000);
+            }, 8000);
         }
     };
 
@@ -687,6 +654,17 @@ function Home() {
                         Whether you have a business proposal, a partnership or investment idea, a software project for Himnova Technologies, a training need for Himnova Academy, or want to collaborate, you can reach me directly here. Share your goal clearly and I will respond with the best next step.
                     </p>
 
+                    {whatsappContact && (
+                        <a
+                            href={whatsappContact.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.whatsappButton}
+                        >
+                            <WhatsAppIcon fontSize="small" /> Chat on WhatsApp
+                        </a>
+                    )}
+
                     {/* Contact Form */}
                     <motion.form
                         onSubmit={handleSubmit}
@@ -778,7 +756,6 @@ function Home() {
                             transition={{ duration: 0.5 }}
                         >
                             <p>{feedback}</p>
-                            {debugHint && <p className={styles.debugHint}>{debugHint}</p>}
                         </motion.div>
                     )}
                 </motion.div>
