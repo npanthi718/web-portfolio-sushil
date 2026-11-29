@@ -1,7 +1,7 @@
 # Sushil Panthi Portfolio
 
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Live Demo](https://img.shields.io/badge/Live-Demo-0ea5e9)](https://www.sushilpanthi.com)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-0ea5e9)](https://www.sushilpanthi.com.np)
 [![Vite](https://img.shields.io/badge/Built%20With-Vite-646CFF)](https://vitejs.dev)
 
 A modern, responsive portfolio website built with React and Vite to showcase projects, experience, research, and contact workflows.
@@ -29,7 +29,7 @@ A modern, responsive portfolio website built with React and Vite to showcase pro
 
 ## Live Site
 
-- https://www.sushilpanthi.com
+- https://www.sushilpanthi.com.np
 
 ## Project Structure
 

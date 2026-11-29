@@ -17,7 +17,8 @@ import CallRoundedIcon from '@mui/icons-material/CallRounded';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LocationOnRoundedIcon from '@mui/icons-material/LocationOnRounded';
-import { aboutData, additionalExperienceData, achievementsData, categorizedSkillsData, coursesData, educationData, experienceData, externalLinks, heroData, projectsData, researchpapersData } from '../../data/portfolioData';
+import { aboutData, additionalExperienceData, achievementsData, categorizedSkillsData, coursesData, educationData, experienceData, heroData, projectsData, researchpapersData } from '../../data/portfolioData';
+import { faqData, siteData } from '../../data/seoData';
 import ExperienceCard from '../../components/ExperienceCard/ExperienceCard';
 import ResearchPaperCard from '../../components/ResearchPaperCard/ResearchPaperCard';
 
@@ -176,7 +177,7 @@ function Home() {
                 inquiry_type: formData.inquiryType,
                 message: formData.message.trim(),
                 submitted_at: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-                portfolio_url: 'https://www.sushilpanthi.com',
+                portfolio_url: siteData.url,
                 response_time: '10 hours',
             };
 
@@ -262,11 +263,12 @@ function Home() {
                         {profileImageWebp && <source srcSet={profileImageWebp} type="image/webp" />}
                         <img
                             src={profileImageFallback}
-                            alt="Sushil Panthi"
+                            alt="Sushil Panthi, Founder of Himnova Technologies"
                             className={styles.profileImage}
                             width="3439"
                             height="4064"
                             loading="eager"
+                            fetchPriority="high"
                             decoding="async"
                         />
                     </motion.picture>
@@ -278,17 +280,21 @@ function Home() {
                             transition={{ duration: 0.7, delay: 0.8, type: 'spring', stiffness: 100 }}
                         >
                             Hi, I'm{' '}
-                            <Suspense fallback="Sushil Panthi">
-                                <ReactTyped
-                                    strings={['Sushil Panthi']}
-                                    typeSpeed={100}
-                                    backSpeed={50}
-                                    startDelay={1000}
-                                    backDelay={3500}
-                                    loop={true}
-                                    showCursor={false}
-                                />
-                            </Suspense>
+                            {/* Keeps the full name in the heading while the animation types and deletes it */}
+                            <span className={styles.srOnly}>Sushil Panthi</span>{' '}
+                            <span aria-hidden="true">
+                                <Suspense fallback="Sushil Panthi">
+                                    <ReactTyped
+                                        strings={['Sushil Panthi']}
+                                        typeSpeed={100}
+                                        backSpeed={50}
+                                        startDelay={1000}
+                                        backDelay={3500}
+                                        loop={true}
+                                        showCursor={false}
+                                    />
+                                </Suspense>
+                            </span>
                         </motion.h1>
 
                         {/* Typing effect for "Full Stack Developer (MERN)" and "Power BI Developer" */}
@@ -616,6 +622,31 @@ function Home() {
             </motion.section>
 
 
+
+            <motion.section
+                id="faq"
+                className={styles.experience}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+            >
+                <motion.h2
+                    className={styles.sectionTitle}
+                    initial={{ opacity: 0, y: -30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.4 }}
+                >
+                    <span className={styles.titleWithIcon}><AutoAwesomeRoundedIcon /> FAQ</span>
+                </motion.h2>
+                <div className={styles.experienceList}>
+                    {faqData.map(({ question, answer }) => (
+                        <div key={question} className={styles.experienceItem}>
+                            <h3 className={styles.jobTitle}>{question}</h3>
+                            <p className={styles.faqAnswer}>{answer}</p>
+                        </div>
+                    ))}
+                </div>
+            </motion.section>
 
             <motion.section
                 id="contact"

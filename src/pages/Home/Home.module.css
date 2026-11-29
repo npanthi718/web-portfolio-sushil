@@ -1218,3 +1218,19 @@ html {
         gap: 8px;
     }
 }
+
+.faqAnswer {
+    margin: 0;
+    line-height: 1.7;
+    color: var(--text-color-light);
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
