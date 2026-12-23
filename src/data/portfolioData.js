@@ -512,3 +512,17 @@ export const researchpapersData = [
         ],
     },
 ];
+
+export const copyrightsData = [ // Copyright registrations, not journal or conference publications
+    {
+        title: 'From Research to Manuscript: Enhancing OBTL in Technical Education',
+        company: 'Copyright Office, Government of India',
+        date: 'Registered November 2026',
+        location: 'India',
+        description: [
+            'Co-author and joint owner, with five co-authors from the School of Computer Sciences and Engineering, Sandip University.',
+            'Original academic research presentation covering concepts, methodology, architecture and diagrams, created for research and education.',
+            'Certificate No. LD-20260204694 (Application No. LD-7772/2026-CO), registered under the Copyright Act, 1957.',
+        ],
+    },
+];

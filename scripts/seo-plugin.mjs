@@ -3,6 +3,7 @@ import {
     additionalExperienceData,
     achievementsData,
     categorizedSkillsData,
+    copyrightsData,
     coursesData,
     educationData,
     experienceData,
@@ -209,6 +210,7 @@ const staticHtml = () =>
             )
             .join('')
     ) +
+    section('Copyright', experienceHtml(copyrightsData)) +
     section(
         'FAQ',
         faqData.map((f) => `<h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p>`).join('')

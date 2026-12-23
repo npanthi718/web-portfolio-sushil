@@ -16,10 +16,11 @@ import EmailRoundedIcon from '@mui/icons-material/EmailRounded';
 import CallRoundedIcon from '@mui/icons-material/CallRounded';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import CopyrightRoundedIcon from '@mui/icons-material/CopyrightRounded';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import HelpOutlineRoundedIcon from '@mui/icons-material/HelpOutlineRounded';
 import LocationOnRoundedIcon from '@mui/icons-material/LocationOnRounded';
-import { aboutData, additionalExperienceData, achievementsData, categorizedSkillsData, coursesData, educationData, experienceData, heroData, projectsData, researchpapersData } from '../../data/portfolioData';
+import { aboutData, additionalExperienceData, achievementsData, categorizedSkillsData, copyrightsData, coursesData, educationData, experienceData, heroData, projectsData, researchpapersData } from '../../data/portfolioData';
 import { faqData, siteData } from '../../data/seoData';
 import ExperienceCard from '../../components/ExperienceCard/ExperienceCard';
 import ResearchPaperCard from '../../components/ResearchPaperCard/ResearchPaperCard';
@@ -590,6 +591,32 @@ function Home() {
             </motion.section>
 
 
+            <motion.section
+                id="copyright"
+                className={styles.experience}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+            >
+                <motion.h2
+                    className={styles.sectionTitle}
+                    initial={{ opacity: 0, y: -30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.4 }}
+                >
+                    <span className={styles.titleWithIcon}><CopyrightRoundedIcon /> Copyright</span>
+                </motion.h2>
+                <motion.div
+                    className={styles.experienceList}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.6, staggerChildren: 0.2 }}
+                >
+                    {copyrightsData.map((item) => (
+                        <ExperienceCard key={item.title} item={item} styles={styles} />
+                    ))}
+                </motion.div>
+            </motion.section>
 
             <motion.section
                 id="faq"
